@@ -1,0 +1,11 @@
+# zsh plugins (upstream git clones, installed separately)
+home/.config/zsh/plugins/
+
+# cava stock shaders
+home/.config/cava/shaders/
+
+# editor / OS junk
+*.swp
+*.swo
+*~
+.DS_Store
