@@ -43,17 +43,17 @@ The pill bar is a separate app, my fork of ChillPill-Shell — see
 sudo pacman -S stow git zsh
 
 # 2. Clone the repo
-git clone https://github.com/charchalis/dots.git ~/dots
+git clone https://github.com/charchalis/dots.git ~/Projects/dots
 
 # 3. Back up existing configs that would conflict
-mkdir -p ~/dots-backup
+mkdir -p ~/Projects/dots-backup
 for p in .zshrc .config/zsh .config/hypr .config/kitty .config/nvim \
          .config/cava .config/zathura .config/fastfetch .config/theme; do
-  [ -e "$HOME/$p" ] && mv "$HOME/$p" ~/dots-backup/
+  [ -e "$HOME/$p" ] && mv "$HOME/$p" ~/Projects/dots-backup/
 done
 
 # 4. Create the symlinks
-cd ~/dots
+cd ~/Projects/dots
 stow --target="$HOME" home
 
 # 5. Install zsh plugins (not tracked in this repo)
@@ -122,7 +122,7 @@ Move the existing files into the repo *before* stowing, otherwise Stow will
 refuse to overwrite them:
 
 ```sh
-cd ~/dots
+cd ~/Projects/dots
 mkdir -p home/.config
 mv ~/.zshrc home/
 for d in zsh hypr kitty nvim cava zathura fastfetch theme; do
@@ -133,11 +133,11 @@ stow --target="$HOME" home
 
 ## Daily use
 
-Edit configs in place as usual — they are the files in `~/dots`.
+Edit configs in place as usual — they are the files in `~/Projects/dots`.
 Then commit and push from the repo:
 
 ```sh
-cd ~/dots
+cd ~/Projects/dots
 git add -A
 git commit -m "describe change"
 git push
@@ -150,10 +150,10 @@ Stow only makes links; it does **not** commit anything automatically.
 - **Inside an already-tracked folder** (e.g. a new file in `~/.config/hypr/`):
   just create it, commit as usual.
 - **A brand-new top-level config** (e.g. `~/.config/foo/`):
-  move it into `~/dots/home/.config/foo/`, then run
-  `cd ~/dots && stow --target="$HOME" home` again to link it.
+  move it into `~/Projects/dots/home/.config/foo/`, then run
+  `cd ~/Projects/dots && stow --target="$HOME" home` again to link it.
 - **Remove links from `$HOME`** (files stay in the repo):
-  `cd ~/dots && stow -D --target="$HOME" home`
+  `cd ~/Projects/dots && stow -D --target="$HOME" home`
 
 ## Notes
 
